@@ -33,6 +33,8 @@ Header and footer markup is duplicated verbatim in all 148 site pages (every `*.
 
 Every community ZoneCo has served has a poster (106 as of November 2026; Ann Arbor, No. 106, was drawn outside the design canvas) (`assets/img/posters/poster-<slug>.jpg`, 800 px, and `-sm.jpg`, 400 px), rendered from the "ZoneCo Community Posters" design canvas. The Projects page `#communities` grid shows all of them, each linking to that community's project page. 35 communities have a full case study (`project-<name>.html`); the other 71 have a poster page (`project-<name>-<state>.html`) with the poster, the scope from the portfolio, related services, and links to the rest of the region. When a poster page gains real project details, write them into that page rather than creating a new one.
 
+93 project pages also have a "Figure-ground" section (`#figure-ground`, just above the dark "Not sure where to start?" band) showing the community's busiest square mile (`assets/img/figure-grounds/fg-<slug>.png`), rendered from the "ZoneCo Project Figure-Grounds" artifact. Counties, regions, Ann Arbor, Burlington, Litchfield, Winchester CT and Springfield MA have no figure-ground data yet.
+
 ## News
 
 The home page "Latest from ZoneCo" section (`#latest` in `index.html`) repeats the three newest items from `news.html`. Whenever you add a news item, copy the three newest `<article class="item">` blocks from `news.html` into it.
