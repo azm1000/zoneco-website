@@ -21,6 +21,7 @@ Read `README.md` before making changes; it documents the logo mechanism, the col
 
 - The logo is one file, `assets/img/logo.png` (ZONECO ++++ wordmark, white), shown at `--logo-height` (32px) in the header and footer of every page. Replace the file rather than editing 148 pages. If the replacement is an SVG, name it `logo.svg` and update the `src` on every page with a scripted find-and-replace, never by hand.
 - Header and footer are dark. Use the reversed/white logo. Trim transparent margins. Wordmarks with a tagline need either the no-tagline version or a larger `--logo-height` (max ~40px).
+- The footer no longer uses `logo.png`: it shows the animated slot-wheel logo (`assets/img/logo-footer-animated.gif`, with `logo-footer-static.png` for visitors who turn off motion). `logo-signature-animated.gif` is the same animation on white, for email signatures. A logo swap means rebuilding those too.
 - Also replace `assets/img/favicon.svg` with a square version of the new mark.
 - Raw logo files live in `brand-source/` (web pull from thezoneco.com, plus any originals the owner adds). Prefer vector originals (`.ai`, `.eps`, `.pdf`, `.svg`) over the web PNG; convert to SVG or a large transparent PNG as needed.
 - After a swap, render `index.html`, `about.html`, and `contact.html` (header at top, footer at bottom) and report what changed.
