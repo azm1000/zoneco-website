@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The American Zoning Report — ZoneCo</title>
+<meta name="description" content="The American Zoning Report: a daily briefing from ZoneCo on zoning code rewrites, adoptions, hearings and state and federal zoning reform across the United States.">
+<meta property="og:title" content="The American Zoning Report — ZoneCo">
+<meta property="og:description" content="The American Zoning Report: a daily briefing from ZoneCo on zoning code rewrites, adoptions, hearings and state and federal zoning reform across the United States.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.thezoneco.com/assets/img/news/news-powell.jpg">
+<meta name="theme-color" content="#0E0F0D">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css?v=20261030">
+<link rel="canonical" href="https://www.thezoneco.com/american-zoning-report.html">
+</head>
+<body>
+<header id="top-bar">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="ZoneCo home"><img class="logo" src="assets/img/logo.png" alt="ZoneCo"></a>
+    <button class="pill" id="menu-btn" aria-expanded="false" aria-controls="overlay"><span id="pill-label">Zoning Report</span><i class="bars" aria-hidden="true"></i></button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+</header>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="wrap overlay-in">
+    <div class="ov-col ov-nav">
+      <p class="label">Navigation</p>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About ZoneCo</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="team.html">Team</a>
+        <a href="speaking.html">Speaking</a>
+        <a href="news.html">News</a>
+        <a href="resources.html">Zoning resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="ov-small">
+        <a href="trainings.html">Board and commission trainings</a>
+        <a href="careers.html">Careers</a>
+        <a href="ideation-center.html">Ideation Center</a>
+        <a href="ohio-zoning-atlas.html">Ohio Zoning Atlas</a>
+        <a href="american-zoning-report.html">The American Zoning Report</a>
+        <a href="equity-scorecard.html">Free Equitable Zoning Scorecard</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+    </div>
+    <div class="ov-col ov-svc">
+      <p class="label">What we do</p>
+      <a href="zoning-codes.html"><i class="sq"></i>Zoning codes and subdivision ordinances<span>&rarr;</span></a>
+      <a href="diagnostics.html"><i class="sq"></i>Zoning diagnostics<span>&rarr;</span></a>
+      <a href="sign-codes.html"><i class="sq"></i>Sign codes<span>&rarr;</span></a>
+      <a href="historic-preservation.html"><i class="sq"></i>Historic preservation ordinances<span>&rarr;</span></a>
+      <a href="post-adoption.html"><i class="sq"></i>Post-adoption services<span>&rarr;</span></a>
+      <a href="on-call.html"><i class="sq"></i>On-call zoning services<span>&rarr;</span></a>
+      <a href="impact-mitigation.html"><i class="sq"></i>Impact mitigation and community benefits<span>&rarr;</span></a>
+      <a href="engagement.html"><i class="sq"></i>Engagement and education<span>&rarr;</span></a>
+      <a href="land-use-analytics.html"><i class="sq"></i>Land use and location analytics<span>&rarr;</span></a>
+      <p class="label" style="margin-top:40px">Contact</p>
+      <p class="ov-contact">1502 Vine Street, Fourth Floor<br>Cincinnati, Ohio 45202<br>(513) 235-3470<br><a href="mailto:ssuder@thezoneco.com">ssuder@thezoneco.com</a></p>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+<style>
+/* The American Zoning Report: page-only styles, built on the site's colors and Libre Franklin. */
+.azr-hero .label{color:var(--ochre)}
+.azr-hero h1{max-width:none}
+.azr-hero .lede{max-width:60ch}
+.azr-strip{display:block;width:100%;height:64px;margin-top:clamp(28px,4vw,44px)}
+.azr{padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,88px)}
+.azr-lead{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:30px}
+.azr-kick{font-size:13px;font-weight:600;color:var(--brick);letter-spacing:.02em}
+.azr-lead h2{font-size:clamp(28px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 12px;max-width:26ch;text-wrap:balance}
+.azr-dek{font-size:clamp(17px,1.3vw,19px);font-weight:300;line-height:1.5;color:var(--mute);max-width:70ch;margin:0}
+.azr-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.azr-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.azr-btn:hover{background:var(--ink);color:var(--paper)}
+.azr-btn[aria-disabled=true]{opacity:.3;pointer-events:none}
+.azr-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,4vw,56px)}
+@media(max-width:900px){.azr-grid{grid-template-columns:minmax(0,1fr)}}
+.azr-sec{margin:0 0 36px}
+.azr-sec>h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;border-top:3px solid var(--ink);padding-top:10px;margin:0 0 4px}
+.azr-sec>h3 i{width:14px;height:14px;display:inline-block;background:var(--k)}
+.azr-story{padding:18px 0;border-bottom:1px solid var(--paper-2)}
+.azr-story:last-child{border-bottom:0}
+.azr-place{font-size:13px;font-weight:600;color:var(--mute)}
+.azr-story h4{font-size:22px;line-height:1.22;letter-spacing:-.01em;margin:4px 0 8px;text-wrap:balance}
+.azr-sec.azr-k-top .azr-story h4{font-size:clamp(22px,2.2vw,27px)}
+.azr-story p{margin:0 0 10px;max-width:70ch;line-height:1.6}
+.azr-why{background:var(--paper-2);border-left:4px solid var(--k);padding:10px 14px;font-size:15px}
+.azr-why b{font-weight:700;margin-right:6px}
+.azr-src{font-size:14px;font-weight:500}
+.azr-src a{border-bottom:1px solid var(--ochre)}
+.azr-empty{color:var(--mute);font-style:italic}
+.azr-side .box{border-top:3px solid var(--ink);padding-top:10px;margin-bottom:34px}
+.azr-side h3{font-size:15px;font-weight:700;margin:0 0 8px}
+.azr-cal,.azr-arch{list-style:none;margin:0;padding:0}
+.azr-cal li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--paper-2);font-size:15px;line-height:1.45}
+.azr-cal time{font-weight:700;white-space:nowrap}
+.azr-cal b{display:block;font-size:14px}
+.azr-arch{max-height:420px;overflow:auto}
+.azr-arch a{display:block;padding:9px 0;border-bottom:1px solid var(--paper-2);font-size:15px;line-height:1.4;text-decoration:none}
+.azr-arch a b{display:block;font-size:13px;color:var(--mute)}
+.azr-arch a[aria-current] b{color:var(--brick)}
+.azr-about{font-size:15px;color:var(--mute);line-height:1.55}
+</style>
+<section class="page-hero short azr-hero" data-name="American Zoning Report">
+  <div class="wrap">
+    <p class="label" id="azr-date">Daily edition</p>
+    <h1>The American Zoning Report</h1>
+    <p class="lede">What changed in American zoning, every morning: code rewrites and adoptions, hearings and controversies, and state and federal reform. Compiled by ZoneCo.</p>
+  </div>
+  <svg class="azr-strip" id="azr-strip" aria-hidden="true"></svg>
+</section>
+
+<section class="azr">
+  <div class="wrap">
+    <div class="azr-lead" aria-live="polite">
+      <span class="azr-kick" id="azr-kick">Today's edition</span>
+      <h2 id="azr-headline">Loading the latest edition</h2>
+      <p class="azr-dek" id="azr-dek"></p>
+      <div class="azr-nav"><a class="azr-btn" id="azr-newer" href="#">Newer edition</a><a class="azr-btn" id="azr-older" href="#">Older edition</a></div>
+    </div>
+    <div class="azr-grid">
+      <div id="azr-sections"></div>
+      <aside class="azr-side">
+        <div class="box"><h3>On the calendar</h3><ul class="azr-cal" id="azr-cal"></ul></div>
+        <div class="box"><h3>Past editions</h3><ul class="azr-arch" id="azr-arch"></ul></div>
+        <div class="box azr-about"><h3>About the report</h3><p>A daily digest of zoning news from across the United States. Every item links to its original source; confirm details there before relying on them. Follow <a href="https://www.linkedin.com/company/thezoneco" rel="noopener" style="border-bottom:1px solid var(--ochre)">ZoneCo on LinkedIn</a> for each day's edition.</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand"><picture><source srcset="assets/img/logo-footer-static.png" media="(prefers-reduced-motion: reduce)"><img src="assets/img/logo-footer-animated.gif" width="320" height="93" alt="ZoneCo: Better Codes Make Better Places" style="display:block;width:320px;max-width:100%;height:auto;margin-left:-10px"></picture></div>
+        <p class="addr">ZoneCo, LLC<br>1502 Vine Street, Fourth Floor<br>Cincinnati, Ohio 45202<br>By appointment only</p>
+        <p class="addr" style="margin-top:14px"><a href="tel:+15132353470">(513) 235-3470</a><br><a href="mailto:ssuder@thezoneco.com">ssuder@thezoneco.com</a><br><a href="https://www.linkedin.com/company/thezoneco" rel="noopener">LinkedIn</a></p>
+      </div>
+      <div>
+        <h4>Firm</h4>
+        <ul><li><a href="about.html">About ZoneCo</a></li><li><a href="team.html">Team</a></li><li><a href="speaking.html">Speaking</a></li><li><a href="news.html">News</a></li><li><a href="careers.html">Careers</a></li><li><a href="ideation-center.html">Ideation Center</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Work</h4>
+        <ul><li><a href="services.html">Services</a></li><li><a href="projects.html">Projects</a></li><li><a href="trainings.html">Trainings</a></li><li><a href="resources.html">Zoning resources</a></li><li><a href="ohio-zoning-atlas.html">Ohio Zoning Atlas</a></li><li><a href="equity-scorecard.html">Equitable Zoning Scorecard</a></li><li><a href="american-zoning-report.html">American Zoning Report</a></li></ul>
+      </div>
+      <div>
+        <h4>Political integrity policy</h4>
+        <p class="addr" style="font-size:13px">ZoneCo believes in fair, accessible, and transparent government for all. ZoneCo does not make contributions to any political party, campaign, or candidate. We would rather influence our leaders through the power of big ideas. <a href="about.html#integrity" style="border-bottom:1px solid var(--ochre)">Read the policy</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Although some ZoneCo professionals are also attorneys who may be separately engaged to provide legal representation in states where we are licensed to practice law, ZoneCo is not a law firm. ZoneCo professionals do not provide legal representation or services and are not engaged in the practice of law in any jurisdiction. Engaging ZoneCo does not form an attorney-client relationship and, as such, the protections of the attorney-client relationship do not apply. If you wish to create an attorney-client relationship, you are encouraged to contact an attorney of your choosing.</p>
+      <div class="row">
+        <span>&copy; 2026 ZoneCo, LLC. All rights reserved. Map data &copy; OpenStreetMap contributors.</span>
+        <span><a href="terms.html">Terms of use</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="azr-editions.js?v=daily"></script>
+<script>
+{
+  const E = Array.isArray(window.AZR_EDITIONS) ? window.AZR_EDITIONS.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))) : [];
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https:\/\//i.test(String(u||'')) ? String(u) : '';
+  const parts = d => String(d).split('-').map(Number);
+  const fmt = (d, o) => { const [y,m,dd] = parts(d); return y ? new Date(y,m-1,dd).toLocaleDateString('en-US', o) : String(d); };
+  const LONG = {weekday:'long',month:'long',day:'numeric',year:'numeric'}, SHORT = {month:'short',day:'numeric',year:'numeric'};
+  const SECS = [
+    ['top','Top stories','var(--brick)'],
+    ['adopted','Adopted and approved','#5E7D4F'],
+    ['progress','In progress and hearings','var(--ochre)'],
+    ['state','State and federal reform','var(--slate)'],
+    ['zoneco','ZoneCo in the news','var(--ink)']
+  ];
+
+  const strip = () => {
+    const s = $('azr-strip'); const W = s.clientWidth || 1200, H = 64;
+    const cols = ['var(--slate)','var(--sage)','var(--ochre)','var(--brick)','var(--slate)','var(--sage)','var(--paper-2)'];
+    let seed = 11; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
+    let x = 0, i = 0, out = '';
+    while (x < W) {
+      const w = 30 + Math.floor(rnd()*64);
+      const top = Math.floor(rnd()*cols.length), bot = Math.floor(rnd()*cols.length);
+      if (rnd() > .5) {
+        const h = 16 + Math.floor(rnd()*22);
+        out += `<rect x="${x+2}" y="4" width="${w-4}" height="${h-3}" fill="${cols[top]}" opacity=".85"/><rect x="${x+2}" y="${4+h}" width="${w-4}" height="${H-12-h}" fill="${cols[bot]}" opacity=".85"/>`;
+      } else {
+        out += `<rect x="${x+2}" y="4" width="${w-4}" height="${H-12}" fill="${cols[top]}" opacity=".85"/>`;
+      }
+      x += w; i++;
+      if (i % 6 === 0) x += 12;
+    }
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = out;
+  };
+  const azrRO = new ResizeObserver(strip); azrRO.observe($('azr-strip'));
+
+  const render = (scroll) => {
+    const want = location.hash.replace(/^#e-/, '');
+    let idx = E.findIndex(e => e.date === want); if (idx < 0) idx = 0;
+    const ed = E[idx];
+    if (!ed) { $('azr-headline').textContent = 'The first edition is on its way.'; return; }
+    $('azr-date').textContent = fmt(ed.date, LONG);
+    $('azr-kick').textContent = idx === 0 ? "Today's edition" : 'Edition of ' + fmt(ed.date, SHORT);
+    $('azr-headline').textContent = ed.headline || 'Zoning news';
+    $('azr-dek').textContent = ed.dek || '';
+    const nw = $('azr-newer'), od = $('azr-older');
+    nw.setAttribute('aria-disabled', idx === 0); nw.href = idx > 0 ? '#e-' + E[idx-1].date : '#';
+    od.setAttribute('aria-disabled', idx >= E.length-1); od.href = idx < E.length-1 ? '#e-' + E[idx+1].date : '#';
+
+    const items = Array.isArray(ed.items) ? ed.items : [];
+    let html = '';
+    for (const [key, label, color] of SECS) {
+      const list = items.filter(it => it.section === key);
+      if (!list.length) continue;
+      html += `<section class="azr-sec azr-k-${key}" style="--k:${color}"><h3><i></i>${esc(label)}</h3>` + list.map(it => {
+        const u = safeUrl(it.url);
+        return `<article class="azr-story"><div class="azr-place">${esc(it.place)}</div><h4>${esc(it.title)}</h4><p>${esc(it.summary)}</p>` +
+          (it.why ? `<p class="azr-why"><b>Why it matters</b>${esc(it.why)}</p>` : '') +
+          (u ? `<div class="azr-src">Source: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.source || 'Read more')}</a></div>` : '') +
+          `</article>`;
+      }).join('') + `</section>`;
+    }
+    $('azr-sections').innerHTML = html || '<p class="azr-empty">A quiet day: no new zoning code news turned up in this edition.</p>';
+    const cal = Array.isArray(ed.calendar) ? ed.calendar : [];
+    $('azr-cal').innerHTML = cal.length ? cal.map(c => `<li><time>${esc(c.date)}</time><span><b>${esc(c.place)}</b>${esc(c.what)}</span></li>`).join('') : '<li class="azr-empty">Nothing scheduled yet.</li>';
+    $('azr-arch').innerHTML = E.map((e,i) => `<li><a href="#e-${esc(e.date)}"${i===idx?' aria-current="page"':''}><b>${esc(fmt(e.date, SHORT))}</b>${esc(e.headline)}</a></li>`).join('');
+    if (scroll) document.querySelector('.azr').scrollIntoView({block:'start'});
+  };
+  window.addEventListener('hashchange', () => render(true));
+  render(false);
+}
+</script>
+<script src="assets/js/site.js?v=20260922c"></script>
+<script src="assets/js/map.js?v=20260921"></script>
+</body>
+</html>
