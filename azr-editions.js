@@ -4,6 +4,7 @@ window.AZR_EDITIONS = [
 /* NEW EDITIONS GO HERE */
 {
   "date": "2026-12-05",
+  "linkedin": "The American Zoning Report | Saturday, December 5, 2026\n\nRichmond may put citywide rezoning to a public vote.\n\n▪ Richmond, Virginia: The Richmond Civic League says it has enough signatures for a ballot measure requiring voter approval of any citywide rezoning, aimed squarely at the Code Refresh rewrite. Signatures still need to be verified.\n▪ Douglas County, Nevada: Commissioners declined to drop a rule requiring 25% commercial space in projects built under Nevada's new by-right multifamily law, a reminder that state mandates are often narrowed locally.\n▪ Dallas, Texas: Camiros presented Public Draft 1.0 of the new Dallas Development Code to the city's Zoning Ordinance Advisory Committee.\n▪ Petaluma, California: The final vote on the first of four rounds of General Plan zoning updates is set for Monday.\n\nRead the full report: https://www.thezoneco.com/american-zoning-report.html\n\n#zoning #landuse #urbanplanning #housing #localgovernment",
   "headline": "Richmond petitioners seek a public vote on any citywide rezoning",
   "dek": "Opponents of Richmond's Code Refresh say they have the signatures for a charter-change referendum, a Nevada county keeps its commercial set-aside under a new by-right law, and data centers keep landing on rural agendas.",
   "items": [
