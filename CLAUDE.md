@@ -40,6 +40,10 @@ Every community ZoneCo has served has a poster (106 as of November 2026; Ann Arb
 
 The home page "Latest from ZoneCo" section (`#latest` in `index.html`) repeats the three newest items from `news.html`. Whenever you add a news item, copy the three newest `<article class="item">` blocks from `news.html` into it.
 
+## The American Zoning Report
+
+`american-zoning-report.html` is ZoneCo's daily zoning news briefing (it has the standard header and footer, so site-wide counts are now 149, plus 298 for header-and-footer elements). Its content lives in `azr-editions.js` at the site root (deliberately outside `assets/`, so the one-year cache does not apply): one JSON object per edition, newest first, inserted directly below the `/* NEW EDITIONS GO HERE */` line. A scheduled Claude task adds each morning's edition and pushes it straight to `main` so it goes live without a pull request. Do not rename or move that file or the marker line, and do not hand-edit past editions unless asked. The report never covers RFPs or consultant solicitations. The footer "Work" list and the overlay menu link to the page.
+
 ## Cache busting
 
 Assets are served with a one-year immutable cache (netlify.toml). After editing `assets/css/site.css`, `assets/js/site.js`, or `assets/js/map.js`, change the `?v=` value on their tags in every page (scripted replace across `*.html`, assert 148, plus the stylesheet tag in `scorecard-report-sample.html` and `lineage-report-sample.html`). Give changed images new file names rather than overwriting. `resources.html` alone also loads `assets/js/vendor/d3-7.9.0.min.js` (D3, versioned by file name), `assets/js/zoning-spread-data.js` and `assets/js/zoning-spread.js` for the "How zoning spread" map, and `assets/js/zoning-lineage.js` for the "Ordinance lineage" comparison; bump their `?v=` on that page when you edit them. `massing.html` alone loads `assets/js/vendor/three-r128.min.js` (Three.js, versioned by file name) and `assets/js/massing.js`; bump the latter's `?v=` when you edit it.
