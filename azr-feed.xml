@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The American Zoning Report</title>
+    <link>https://www.thezoneco.com/american-zoning-report.html</link>
+    <atom:link href="https://www.thezoneco.com/azr-feed.xml" rel="self" type="application/rss+xml"/>
+    <description>A daily briefing from ZoneCo on zoning code rewrites, adoptions, hearings and state and federal zoning reform across the United States.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 05 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <item>
+      <title>Richmond petitioners seek a public vote on any citywide rezoning</title>
+      <link>https://www.thezoneco.com/american-zoning-report.html#e-2026-12-05</link>
+      <guid isPermaLink="false">azr-2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 07:00:00 -0500</pubDate>
+      <description>The American Zoning Report | Saturday, December 5, 2026
+
+Richmond may put citywide rezoning to a public vote.
+
+▪ Richmond, Virginia: The Richmond Civic League says it has enough signatures for a ballot measure requiring voter approval of any citywide rezoning, aimed squarely at the Code Refresh rewrite. Signatures still need to be verified.
+▪ Douglas County, Nevada: Commissioners declined to drop a rule requiring 25% commercial space in projects built under Nevada's new by-right multifamily law, a reminder that state mandates are often narrowed locally.
+▪ Dallas, Texas: Camiros presented Public Draft 1.0 of the new Dallas Development Code to the city's Zoning Ordinance Advisory Committee.
+▪ Petaluma, California: The final vote on the first of four rounds of General Plan zoning updates is set for Monday.
+
+Read the full report: https://www.thezoneco.com/american-zoning-report.html
+
+#zoning #landuse #urbanplanning #housing #localgovernment</description>
+    </item>
+  </channel>
+</rss>
