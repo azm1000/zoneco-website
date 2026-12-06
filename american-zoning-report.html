@@ -68,76 +68,124 @@
 
 <main id="top">
 <style>
-/* The American Zoning Report: page-only styles, built on the site's colors and Libre Franklin. */
-.azr-hero .label{color:var(--ochre)}
-.azr-hero h1{max-width:none}
-.azr-hero .lede{max-width:60ch}
-.azr-strip{display:block;width:100%;height:64px;margin-top:clamp(28px,4vw,44px)}
-.azr{padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,88px)}
-.azr-lead{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:30px}
-.azr-kick{font-size:13px;font-weight:600;color:var(--brick);letter-spacing:.02em}
-.azr-lead h2{font-size:clamp(28px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 12px;max-width:26ch;text-wrap:balance}
-.azr-dek{font-size:clamp(17px,1.3vw,19px);font-weight:300;line-height:1.5;color:var(--mute);max-width:70ch;margin:0}
-.azr-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.azr-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
-.azr-btn:hover{background:var(--ink);color:var(--paper)}
-.azr-btn[aria-disabled=true]{opacity:.3;pointer-events:none}
-.azr-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,4vw,56px)}
-@media(max-width:900px){.azr-grid{grid-template-columns:minmax(0,1fr)}}
-.azr-sec{margin:0 0 36px}
-.azr-sec>h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;border-top:3px solid var(--ink);padding-top:10px;margin:0 0 4px}
-.azr-sec>h3 i{width:14px;height:14px;display:inline-block;background:var(--k)}
-.azr-story{padding:18px 0;border-bottom:1px solid var(--paper-2)}
-.azr-story:last-child{border-bottom:0}
-.azr-place{font-size:13px;font-weight:600;color:var(--mute)}
-.azr-story h4{font-size:22px;line-height:1.22;letter-spacing:-.01em;margin:4px 0 8px;text-wrap:balance}
-.azr-sec.azr-k-top .azr-story h4{font-size:clamp(22px,2.2vw,27px)}
-.azr-story p{margin:0 0 10px;max-width:70ch;line-height:1.6}
-.azr-why{background:var(--paper-2);border-left:4px solid var(--k);padding:10px 14px;font-size:15px}
-.azr-why b{font-weight:700;margin-right:6px}
-.azr-src{font-size:14px;font-weight:500}
-.azr-src a{border-bottom:1px solid var(--ochre)}
-.azr-empty{color:var(--mute);font-style:italic}
-.azr-side .box{border-top:3px solid var(--ink);padding-top:10px;margin-bottom:34px}
-.azr-side h3{font-size:15px;font-weight:700;margin:0 0 8px}
-.azr-cal,.azr-arch{list-style:none;margin:0;padding:0}
-.azr-cal li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--paper-2);font-size:15px;line-height:1.45}
-.azr-cal time{font-weight:700;white-space:nowrap}
-.azr-cal b{display:block;font-size:14px}
-.azr-arch{max-height:420px;overflow:auto}
-.azr-arch a{display:block;padding:9px 0;border-bottom:1px solid var(--paper-2);font-size:15px;line-height:1.4;text-decoration:none}
-.azr-arch a b{display:block;font-size:13px;color:var(--mute)}
-.azr-arch a[aria-current] b{color:var(--brick)}
-.azr-about{font-size:15px;color:var(--mute);line-height:1.55}
+/* The American Zoning Report, set as an old broadsheet front page. Page-only styles and fonts. */
+@font-face{font-family:"AZR Blackletter";src:url(assets/fonts/azr-unifraktur-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"AZR Text";src:url(assets/fonts/azr-oldstandard-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"AZR Text";src:url(assets/fonts/azr-oldstandard-italic-400.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"AZR Text";src:url(assets/fonts/azr-oldstandard-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"AZR Head";src:url(assets/fonts/azr-playfair-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"AZR Head";src:url(assets/fonts/azr-playfair-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"AZR Head";src:url(assets/fonts/azr-playfair-italic-700.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
+.np-bar{height:72px;background:var(--ink)}
+.np{--np-paper:#f1e9d6;--np-ink:#1f1b16;--np-fade:#5a5145;--np-rule:#2a251e;background:var(--np-paper);color:var(--np-ink);font:17px/1.5 "AZR Text","Old Standard TT",Georgia,"Times New Roman",serif;
+  background-image:radial-gradient(rgba(80,60,30,.05) 1px,transparent 1px),radial-gradient(rgba(80,60,30,.04) 1px,transparent 1px);background-size:3px 3px,7px 7px;background-position:0 0,1px 2px;padding:clamp(18px,3vw,36px) 0 clamp(40px,5vw,72px)}
+.np a{color:inherit}
+.np .sheet{max-width:1240px;margin:0 auto;padding:0 max(3.5vw,14px)}
+.np-hr{border:0;border-top:1px solid var(--np-rule);margin:0}
+.np-hr.thick{border-top-width:3px}
+.np-hr.double{border-top:4px double var(--np-rule)}
 </style>
-<section class="page-hero short azr-hero" data-name="American Zoning Report">
-  <div class="wrap">
-    <p class="label" id="azr-date">Daily edition</p>
-    <h1>The American Zoning Report</h1>
-    <p class="lede">What changed in American zoning, every morning: code rewrites and adoptions, hearings and controversies, and state and federal reform. Compiled by ZoneCo.</p>
-  </div>
-  <svg class="azr-strip" id="azr-strip" aria-hidden="true"></svg>
-</section>
+<div class="np-bar" aria-hidden="true"></div>
+<div class="np" data-name="American Zoning Report">
+<div class="sheet">
 
-<section class="azr">
-  <div class="wrap">
-    <div class="azr-lead" aria-live="polite">
-      <span class="azr-kick" id="azr-kick">Today's edition</span>
-      <h2 id="azr-headline">Loading the latest edition</h2>
-      <p class="azr-dek" id="azr-dek"></p>
-      <div class="azr-nav"><a class="azr-btn" id="azr-newer" href="#">Newer edition</a><a class="azr-btn" id="azr-older" href="#">Older edition</a></div>
-    </div>
-    <div class="azr-grid">
-      <div id="azr-sections"></div>
-      <aside class="azr-side">
-        <div class="box"><h3>On the calendar</h3><ul class="azr-cal" id="azr-cal"></ul></div>
-        <div class="box"><h3>Past editions</h3><ul class="azr-arch" id="azr-arch"></ul></div>
-        <div class="box azr-about"><h3>About the report</h3><p>A daily digest of zoning news from across the United States. Every item links to its original source; confirm details there before relying on them. Each day's edition is also posted on <a href="https://www.linkedin.com/in/seansuder" rel="noopener" style="border-bottom:1px solid var(--ochre)">Sean Suder's LinkedIn</a>.</p></div>
-      </aside>
-    </div>
+<style>
+.np-mast{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:center;gap:18px;padding:6px 0 10px}
+.np-ear{border:1px solid var(--np-rule);padding:8px 10px;text-align:center;font-size:12px;line-height:1.35;font-style:italic}
+.np-ear b{display:block;font-style:normal;font-family:"AZR Head",serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.np-title{margin:0;text-align:center;font:400 clamp(38px,7.6vw,100px)/1 "AZR Blackletter","UnifrakturMaguntia","Old English Text MT",serif;letter-spacing:0;color:var(--np-ink);text-wrap:balance}
+.np-motto{max-width:none;text-align:center;font-style:italic;font-size:14px;margin:4px 0 8px;color:var(--np-fade)}
+.np-dateline{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:6px 2px;font:700 12.5px/1.3 "AZR Head",serif;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.np-mast{grid-template-columns:minmax(0,1fr)}.np-ear{display:none}.np-dateline{justify-content:center;text-align:center}}
+</style>
+<div class="np-mast">
+  <div class="np-ear"><b>Daily Edition</b>Zoning news from every corner of the Republic</div>
+  <div>
+    <h1 class="np-title">The American Zoning Report</h1>
+    <p class="np-motto">Being a faithful account of what changed in American zoning, published each morning</p>
   </div>
-</section>
+  <div class="np-ear"><b>Price: Free</b>Compiled by ZoneCo, Cincinnati</div>
+</div>
+<hr class="np-hr thick">
+<div class="np-dateline"><span id="np-vol">Vol. I</span><span id="np-date">Daily edition</span><span>Cincinnati, Ohio</span></div>
+<hr class="np-hr double">
 
+<style>
+.np-lead{text-align:center;padding:22px 0 18px}
+.np-lead h2{font:900 clamp(30px,5vw,62px)/1.02 "AZR Head",Georgia,serif;margin:0 auto;max-width:20ch;text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.np-deck{font:italic 700 clamp(17px,1.8vw,22px)/1.3 "AZR Head",Georgia,serif;margin:12px auto 0;max-width:46ch;text-wrap:balance}
+.np-dek{font-size:17px;font-style:italic;margin:10px auto 0;max-width:68ch;color:var(--np-fade)}
+.np-stub{display:block;width:90px;margin:12px auto 0;border-top:1px solid var(--np-rule)}
+.np-nav{display:flex;justify-content:space-between;gap:12px;font:700 13px/1 "AZR Head",serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 0}
+.np-nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.np-nav a:hover{text-decoration:underline}
+.np-nav a[aria-disabled=true]{visibility:hidden}
+</style>
+<section class="np-lead" aria-live="polite">
+  <h2 id="np-headline">The morning edition is being set in type</h2>
+  <p class="np-deck" id="np-deck"></p>
+  <span class="np-stub" aria-hidden="true"></span>
+  <p class="np-dek" id="np-dek"></p>
+</section>
+<hr class="np-hr">
+<nav class="np-nav" aria-label="Editions"><a id="np-older" href="#">← Preceding issue</a><a id="np-newer" href="#">Following issue →</a></nav>
+<hr class="np-hr thick">
+
+<style>
+.np-top{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));border-bottom:3px solid var(--np-rule)}
+.np-top>article{padding:18px 20px 22px;border-left:1px solid var(--np-rule)}
+.np-top>article:first-child{border-left:0;padding-left:0}
+.np-top>article:last-child{padding-right:0}
+@media(max-width:760px){.np-top{grid-template-columns:minmax(0,1fr)}.np-top>article{border-left:0;padding:16px 0;border-top:1px solid var(--np-rule)}.np-top>article:first-child{border-top:0}}
+.np-story h3{font:900 clamp(22px,2.4vw,30px)/1.08 "AZR Head",Georgia,serif;text-align:center;text-transform:uppercase;margin:0 0 6px;text-wrap:balance}
+.np-story h4{font:700 20px/1.15 "AZR Head",Georgia,serif;text-align:center;margin:0 0 6px;text-wrap:balance}
+.np-place{display:block;text-align:center;font-style:italic;font-size:14px;margin:0 0 8px}
+.np-place::before,.np-place::after{content:"";display:inline-block;width:22px;border-top:1px solid var(--np-rule);vertical-align:middle;margin:0 8px}
+.np-story p{margin:0 0 8px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.np-top .np-story>p:first-of-type::first-letter{float:left;font:900 3.3em/.82 "AZR Head",Georgia,serif;margin:.06em .08em 0 0}
+.np-why{font-size:15.5px}
+.np-why b{font:700 12.5px/1 "AZR Head",serif;letter-spacing:.08em;text-transform:uppercase}
+.np-src{font-size:14px;font-style:italic;text-align:right;margin:0}
+.np-src a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.np-sec{margin-top:22px}
+.np-sechead{display:flex;align-items:center;gap:14px;font:700 14px/1 "AZR Head",serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.np-sechead::before,.np-sechead::after{content:"";flex:1;border-top:4px double var(--np-rule)}
+.np-cols{column-count:var(--c,3);column-gap:34px;column-rule:1px solid var(--np-rule)}
+@media(max-width:1000px){.np-cols{column-count:min(var(--c,3),2)}}
+.np-cols.one .np-story{break-inside:auto}
+@media(max-width:640px){.np-cols{column-count:1}}
+.np-cols .np-story{break-inside:avoid;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--np-rule)}
+.np-cols .np-story:last-child{border-bottom:0}
+.np-quiet{text-align:center;font-style:italic;padding:28px 0}
+</style>
+<div id="np-sections"></div>
+
+<style>
+.np-foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:30px;border-top:3px solid var(--np-rule);padding-top:20px}
+@media(max-width:900px){.np-foot{grid-template-columns:minmax(0,1fr)}}
+.np-box{border:1px solid var(--np-rule);outline:1px solid var(--np-rule);outline-offset:3px;padding:14px 16px;margin:4px}
+.np-box h3{font:700 15px/1.2 "AZR Head",serif;letter-spacing:.12em;text-transform:uppercase;text-align:center;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--np-rule)}
+.np-cal,.np-arch{list-style:none;margin:0;padding:0}
+.np-cal li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px dotted var(--np-rule);font-size:15px;line-height:1.4}
+.np-cal li:last-child,.np-arch li:last-child a{border-bottom:0}
+.np-cal time{font:700 14px/1.3 "AZR Head",serif;white-space:nowrap}
+.np-cal b{display:block;font-weight:700}
+.np-arch{max-height:360px;overflow:auto}
+.np-arch a{display:block;padding:7px 0;border-bottom:1px dotted var(--np-rule);text-decoration:none;font-size:15px;line-height:1.35}
+.np-arch a:hover span{text-decoration:underline}
+.np-arch a b{display:block;font:700 12.5px/1.3 "AZR Head",serif;letter-spacing:.06em;text-transform:uppercase}
+.np-arch a[aria-current] span{font-style:italic}
+.np-about p{margin:0 0 8px;font-size:15px;text-align:justify;hyphens:auto}
+.np-about a{text-decoration:underline;text-underline-offset:2px}
+</style>
+<div class="np-foot">
+  <div class="np-box"><h3>Coming Before the Councils</h3><ul class="np-cal" id="np-cal"></ul></div>
+  <div class="np-box"><h3>Back Issues</h3><ul class="np-arch" id="np-arch"></ul></div>
+  <div class="np-box np-about"><h3>To Our Readers</h3><p>The American Zoning Report gathers each morning the zoning news of the nation: code rewrites and adoptions, hearings and controversies, and reform in the statehouses and in Washington.</p><p>Every account cites its original source, which the reader should consult before relying upon it. Each day's edition is also posted on <a href="https://www.linkedin.com/in/seansuder" rel="noopener">Sean Suder's LinkedIn</a>.</p></div>
+</div>
+
+</div>
+</div>
 </main>
 <footer id="contact">
   <div class="wrap">
@@ -179,67 +227,49 @@
   const safeUrl = u => /^https:\/\//i.test(String(u||'')) ? String(u) : '';
   const parts = d => String(d).split('-').map(Number);
   const fmt = (d, o) => { const [y,m,dd] = parts(d); return y ? new Date(y,m-1,dd).toLocaleDateString('en-US', o) : String(d); };
-  const LONG = {weekday:'long',month:'long',day:'numeric',year:'numeric'}, SHORT = {month:'short',day:'numeric',year:'numeric'};
-  const SECS = [
-    ['top','Top stories','var(--brick)'],
-    ['adopted','Adopted and approved','#5E7D4F'],
-    ['progress','In progress and hearings','var(--ochre)'],
-    ['state','State and federal reform','var(--slate)'],
-    ['zoneco','ZoneCo in the news','var(--ink)']
-  ];
+  const LONG = {weekday:'long',month:'long',day:'numeric',year:'numeric'}, SHORT = {month:'long',day:'numeric',year:'numeric'};
+  const SECS = [['adopted','Adopted and Approved'],['progress','In Progress and at Hearing'],['state','In the Statehouses and Washington'],['zoneco','ZoneCo in the News']];
+  const roman = n => { const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for (const [v,r] of m) while (n>=v){s+=r;n-=v} return s; };
 
-  const strip = () => {
-    const s = $('azr-strip'); const W = s.clientWidth || 1200, H = 64;
-    const cols = ['var(--slate)','var(--sage)','var(--ochre)','var(--brick)','var(--slate)','var(--sage)','var(--paper-2)'];
-    let seed = 11; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
-    let x = 0, i = 0, out = '';
-    while (x < W) {
-      const w = 30 + Math.floor(rnd()*64);
-      const top = Math.floor(rnd()*cols.length), bot = Math.floor(rnd()*cols.length);
-      if (rnd() > .5) {
-        const h = 16 + Math.floor(rnd()*22);
-        out += `<rect x="${x+2}" y="4" width="${w-4}" height="${h-3}" fill="${cols[top]}" opacity=".85"/><rect x="${x+2}" y="${4+h}" width="${w-4}" height="${H-12-h}" fill="${cols[bot]}" opacity=".85"/>`;
-      } else {
-        out += `<rect x="${x+2}" y="4" width="${w-4}" height="${H-12}" fill="${cols[top]}" opacity=".85"/>`;
-      }
-      x += w; i++;
-      if (i % 6 === 0) x += 12;
-    }
-    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = out;
+  const story = (it, big) => {
+    const u = safeUrl(it.url);
+    return `<article class="np-story">${big ? `<h3>${esc(it.title)}</h3>` : `<h4>${esc(it.title)}</h4>`}` +
+      `<span class="np-place">${esc(it.place)}</span><p>${esc(it.summary)}</p>` +
+      (it.why ? `<p class="np-why"><b>Why it matters.</b>&#8212;${esc(it.why)}</p>` : '') +
+      (u ? `<p class="np-src">From <a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.source || 'the original report')}</a></p>` : (it.source ? `<p class="np-src">From ${esc(it.source)}</p>` : '')) +
+      `</article>`;
   };
-  const azrRO = new ResizeObserver(strip); azrRO.observe($('azr-strip'));
 
   const render = (scroll) => {
     const want = location.hash.replace(/^#e-/, '');
     let idx = E.findIndex(e => e.date === want); if (idx < 0) idx = 0;
     const ed = E[idx];
-    if (!ed) { $('azr-headline').textContent = 'The first edition is on its way.'; return; }
-    $('azr-date').textContent = fmt(ed.date, LONG);
-    $('azr-kick').textContent = idx === 0 ? "Today's edition" : 'Edition of ' + fmt(ed.date, SHORT);
-    $('azr-headline').textContent = ed.headline || 'Zoning news';
-    $('azr-dek').textContent = ed.dek || '';
-    const nw = $('azr-newer'), od = $('azr-older');
+    if (!ed) return;
+    const no = E.length - idx, year = parts(ed.date)[0] - 2025;
+    $('np-vol').textContent = `Vol. ${roman(Math.max(1, year))} — No. ${no}`;
+    $('np-date').textContent = fmt(ed.date, LONG);
+    $('np-headline').textContent = ed.headline || 'Zoning news';
+    const items = Array.isArray(ed.items) ? ed.items : [];
+    const top = items.filter(it => it.section === 'top');
+    $('np-deck').textContent = top[0] ? top[0].title : '';
+    $('np-dek').textContent = ed.dek || '';
+    const nw = $('np-newer'), od = $('np-older');
     nw.setAttribute('aria-disabled', idx === 0); nw.href = idx > 0 ? '#e-' + E[idx-1].date : '#';
     od.setAttribute('aria-disabled', idx >= E.length-1); od.href = idx < E.length-1 ? '#e-' + E[idx+1].date : '#';
 
-    const items = Array.isArray(ed.items) ? ed.items : [];
     let html = '';
-    for (const [key, label, color] of SECS) {
+    if (top.length) html += `<div class="np-top" style="--n:${Math.min(top.length,3)}">${top.map(it => story(it, true)).join('')}</div>`;
+    for (const [key, label] of SECS) {
       const list = items.filter(it => it.section === key);
       if (!list.length) continue;
-      html += `<section class="azr-sec azr-k-${key}" style="--k:${color}"><h3><i></i>${esc(label)}</h3>` + list.map(it => {
-        const u = safeUrl(it.url);
-        return `<article class="azr-story"><div class="azr-place">${esc(it.place)}</div><h4>${esc(it.title)}</h4><p>${esc(it.summary)}</p>` +
-          (it.why ? `<p class="azr-why"><b>Why it matters</b>${esc(it.why)}</p>` : '') +
-          (u ? `<div class="azr-src">Source: <a href="${esc(u)}" target="_blank" rel="noopener">${esc(it.source || 'Read more')}</a></div>` : '') +
-          `</article>`;
-      }).join('') + `</section>`;
+      html += `<section class="np-sec"><h3 class="np-sechead">${esc(label)}</h3><div class="np-cols${list.length===1?' one':''}" style="--c:${list.length===1?2:Math.min(list.length,3)}">${list.map(it => story(it, false)).join('')}</div></section>`;
     }
-    $('azr-sections').innerHTML = html || '<p class="azr-empty">A quiet day: no new zoning code news turned up in this edition.</p>';
+    $('np-sections').innerHTML = html || '<p class="np-quiet">A quiet day in the council chambers: no new zoning code news reached this desk.</p>';
+
     const cal = Array.isArray(ed.calendar) ? ed.calendar : [];
-    $('azr-cal').innerHTML = cal.length ? cal.map(c => `<li><time>${esc(c.date)}</time><span><b>${esc(c.place)}</b>${esc(c.what)}</span></li>`).join('') : '<li class="azr-empty">Nothing scheduled yet.</li>';
-    $('azr-arch').innerHTML = E.map((e,i) => `<li><a href="#e-${esc(e.date)}"${i===idx?' aria-current="page"':''}><b>${esc(fmt(e.date, SHORT))}</b>${esc(e.headline)}</a></li>`).join('');
-    if (scroll) document.querySelector('.azr').scrollIntoView({block:'start'});
+    $('np-cal').innerHTML = cal.length ? cal.map(c => `<li><time>${esc(c.date)}</time><span><b>${esc(c.place)}</b>${esc(c.what)}</span></li>`).join('') : '<li><span>Nothing yet on the docket.</span></li>';
+    $('np-arch').innerHTML = E.map((e,i) => `<li><a href="#e-${esc(e.date)}"${i===idx?' aria-current="page"':''}><b>No. ${E.length-i} · ${esc(fmt(e.date, SHORT))}</b><span>${esc(e.headline)}</span></a></li>`).join('');
+    if (scroll) document.querySelector('.np').scrollIntoView({block:'start'});
   };
   window.addEventListener('hashchange', () => render(true));
   render(false);
