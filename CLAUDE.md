@@ -46,7 +46,7 @@ The home page "Latest from ZoneCo" section (`#latest` in `index.html`) repeats t
 
 ## Client draft codes
 
-`client-codes.html` is an unlisted page (not in the menu, footer, or sitemap; `noindex`) that links to draft digital codes hosted under `drafts/<community>/` (each a self-contained app copied from its Claude artifact: `index.html`, `app.js`, `code-data.json`, and a map). It is shared by link only, not password protected. To add a draft, copy the artifact's files into a new `drafts/<community>/` folder, add `<meta name="robots" content="noindex, nofollow">` to its `index.html`, and add a card to `client-codes.html`. The Beavercreek draft's voting and notes features only work inside its artifact; on the website they stay off.
+`client-codes.html` is an unlisted page (not in the menu, footer, or sitemap; `noindex`) that links to draft digital codes hosted under `drafts/<community>/` (each a self-contained app copied from its Claude artifact: `index.html`, `app.js`, `code-data.json`, and a map). As of December 7, 2026 no drafts are posted (Beavercreek, Cleveland Heights and University Heights were taken down at the owner's request) and the page says so. It is shared by link only, not password protected. To add a draft, copy the artifact's files into a new `drafts/<community>/` folder, add `<meta name="robots" content="noindex, nofollow">` to its `index.html`, and add a card to `client-codes.html`. The Beavercreek draft's voting and notes features only work inside its artifact; on the website they stay off.
 
 ## Cache busting
 
