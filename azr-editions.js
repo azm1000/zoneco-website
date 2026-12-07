@@ -3,6 +3,81 @@
 window.AZR_EDITIONS = [
 /* NEW EDITIONS GO HERE */
 {
+ "date": "2026-12-07",
+ "linkedin": "The American Zoning Report | Monday, December 7, 2026\n\nStatewide zoning reform hit two walls this week.\n\n▪ Michigan: A bipartisan zoning package with smaller lots, ADUs and faster permits died without a House vote after local-government opposition, though mobile home reforms moved forward.\n▪ Massachusetts: Question 7, a statewide 5,000-square-foot minimum lot size for single-family homes, lost by about 0.6 points; backers now turn to the legislature.\n▪ Sioux City, Iowa: The council takes up rules allowing stand-alone data centers, over objections from Winnebago Tribe leaders about water and land.\n▪ Fort Worth, Texas: The Zoning Commission backed form-based code changes for Camp Bowie Boulevard that narrow some future uses.\n▪ Bethlehem, New York: Town planners found no significant environmental impact from the proposed zoning update.\n\nRead the full report: https://www.thezoneco.com/american-zoning-report.html\n\n#zoning #landuse #urbanplanning #housing #localgovernment",
+ "headline": "Statewide zoning reform stalls in Michigan and Massachusetts",
+ "dek": "A bipartisan Michigan package died without a vote and a Massachusetts ballot measure on lot sizes lost narrowly, while cities from Sioux City to Fort Worth kept working on their own codes.",
+ "items": [
+  {
+   "section": "top",
+   "place": "Michigan",
+   "title": "Bipartisan zoning package dies without a House vote",
+   "summary": "The Housing Readiness Package, which would have allowed smaller lots, accessory dwelling units and faster permitting, never reached the House floor Thursday night after local-government opposition eroded support. With the term ending in two weeks, the bills are effectively dead. The House did pass a separate overhaul of the state's mobile home laws, the first in four decades.",
+   "why": "It was Gov. Whitmer's top lame-duck priority, and its failure shows how much weight local governments still carry in statehouse zoning fights. Michigan communities that were waiting on state rules will need to act on their own.",
+   "source": "ByteWire News / Bridge Michigan",
+   "url": "https://bytewire.news/bipartisan-michigan-zoning-reform-package-dies-without-vote-in-house/"
+  },
+  {
+   "section": "top",
+   "place": "Massachusetts",
+   "title": "'Starter home' lot-size measure falls just short",
+   "summary": "Question 7, which would have allowed single-family homes on any lot of at least 5,000 square feet with adequate frontage and public water and sewer, was rejected by 50.3% of voters, losing by just under 18,000 votes. Supporters say they will now push the idea through the legislature and local zoning changes.",
+   "why": "A statewide minimum-lot-size cap came within a fraction of a point at the ballot box. Expect the idea to return in bills and in local code updates across the state.",
+   "source": "The Boston Focal",
+   "url": "https://focalnews.org/boston-ma/politics/massachusetts-starter-home-zoning-measure-falls-short-by-06-points-backers-look-to-beacon-hill"
+  },
+  {
+   "section": "progress",
+   "place": "Sioux City, Iowa",
+   "title": "Council to weigh zoning rules for stand-alone data centers",
+   "summary": "City leaders are scheduled to consider new rules allowing stand-alone data centers in certain areas at Monday's council meeting. Leaders of the Winnebago Tribe of Nebraska oppose the proposal, saying it does too little to protect water, property and land.",
+   "why": "Data centers are now a regular zoning question for mid-size cities, and use standards are being written under pressure from both developers and neighbors.",
+   "source": "WiseVoter",
+   "url": "https://wisevoter.com/world/us/ia/sioux-city/2026/12/07/sioux-city-data-center-zoning-rules"
+  },
+  {
+   "section": "progress",
+   "place": "Fort Worth, Texas",
+   "title": "Zoning Commission backs Camp Bowie form-based code changes",
+   "summary": "The Zoning Commission supported changes to the Camp Bowie code that would prohibit some future business uses in the district's transition areas, including blocks near historic Lake Como and in Arlington Heights and Ridglea. The changes continue the city's shift toward form-based zoning.",
+   "why": "A form-based district being refined with use limits shows how cities fine-tune form-based codes once they are on the books.",
+   "source": "Fort Worth Report",
+   "url": "https://fortworthreport.org/2026/12/05/fort-worth-zoning-commission-backs-camp-bowie-code-plan-changes-limiting-future-uses/"
+  },
+  {
+   "section": "progress",
+   "place": "Bethlehem, New York",
+   "title": "Environmental review finds no major impact from zoning update",
+   "summary": "Town planners' proposed environmental assessment of the zoning code update found no significant adverse impacts across all 19 state review criteria. Responding to residents, it adds more detailed explanations on land, transportation and community character.",
+   "why": "Completing the state environmental review clears a key procedural step toward adopting the updated code.",
+   "source": "The Daily Gazette",
+   "url": "https://www.dailygazette.com/hv360/spotlightnews/news/government/bethlehem-planners-say-zoning-update-has-no-major-eco-impact/article_e18f45d7-5114-47c3-9917-f51b943fe2ee.html"
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Dec 7",
+   "place": "Sioux City, IA",
+   "what": "Council considers zoning rules for stand-alone data centers"
+  },
+  {
+   "date": "Dec 7",
+   "place": "Manteca, CA",
+   "what": "Planning Commission special meeting on the draft zoning code"
+  },
+  {
+   "date": "Dec 8",
+   "place": "Charlottesville, VA",
+   "what": "Joint public hearing on the second round of zoning code revisions"
+  },
+  {
+   "date": "Dec 21",
+   "place": "Delaware County, IN",
+   "what": "County commissioners consider the rezoning recommended by the planning commission"
+  }
+ ]
+},
+{
   "date": "2026-12-05",
   "linkedin": "The American Zoning Report | Saturday, December 5, 2026\n\nRichmond may put citywide rezoning to a public vote.\n\n▪ Richmond, Virginia: The Richmond Civic League says it has enough signatures for a ballot measure requiring voter approval of any citywide rezoning, aimed squarely at the Code Refresh rewrite. Signatures still need to be verified.\n▪ Douglas County, Nevada: Commissioners declined to drop a rule requiring 25% commercial space in projects built under Nevada's new by-right multifamily law, a reminder that state mandates are often narrowed locally.\n▪ Dallas, Texas: Camiros presented Public Draft 1.0 of the new Dallas Development Code to the city's Zoning Ordinance Advisory Committee.\n▪ Petaluma, California: The final vote on the first of four rounds of General Plan zoning updates is set for Monday.\n\nRead the full report: https://www.thezoneco.com/american-zoning-report.html\n\n#zoning #landuse #urbanplanning #housing #localgovernment",
   "headline": "Richmond petitioners seek a public vote on any citywide rezoning",
