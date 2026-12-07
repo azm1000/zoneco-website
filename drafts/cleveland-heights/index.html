@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleveland Heights Digital Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE work: a public legal reference that reads like a well-made product, calm and exact
+   IDEA the zoning code as a linked city atlas: every rule a card with a permanent address, every number explained
+   PICTURE the city's own figure-ground as the map; per-district plan-over-section envelope drawn to true scale
+   COLOUR ZoneCo paper and ink; district colours from the brand set (yellows for homes, pinks for mixed use, blue civic, green parks)
+   TYPE Libre Franklin 800 for titles, 400/600 for text (ZoneCo's own face)
+   LAYOUT ink header with nav and search; map left, task list right; stacks to map, tasks on phones
+   STRUCTURE app.js renders every view from code-data.json; nothing is typed into the page */
+:root{color-scheme:light dark;--bg:light-dark(#F5F4EF,#0E0F0D);--pn:light-dark(#fff,#1A1B18);--pn2:light-dark(#E9E7DF,#24251F);--ink:light-dark(#0E0F0D,#F1F0EA);--mute:light-dark(#5F625A,#B9BDA9);--line:light-dark(rgba(14,15,13,.15),rgba(245,244,239,.16));--blue:light-dark(#005090,#7FB8E8);--pink:light-dark(#B02476,#F07CBC);--green:light-dark(#1F7A53,#5CC896);--yel:#F0C818;--hd:#0E0F0D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4vw,44px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:.5em 0}
+header{background:var(--hd);color:#F5F4EF;padding:12px max(4vw,16px) 0}
+@media(min-width:900px){header{position:sticky;top:0;z-index:20}}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;color:#F5F4EF;text-decoration:none}
+.mark{width:34px;height:34px;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;background:#F5F4EF;border-radius:4px}
+.mark i{border-radius:1px}
+.brand b{font-size:18px;font-weight:800;display:block;line-height:1.1}
+.brand small{font-size:13px;color:#B9BDA9}
+.sw{position:relative;flex:1 1 280px;max-width:460px}
+.sw input{width:100%;height:44px;border-radius:22px;border:1px solid #444;background:#1A1B18;color:#F5F4EF;padding:0 18px;font-size:16px}
+.sw input:focus{outline:2px solid var(--yel);outline-offset:1px}
+#res{position:absolute;left:0;right:0;top:50px;background:var(--pn);color:var(--ink);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:40;max-height:70vh;overflow:auto;display:none}
+#res a{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:10px 14px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+#res a:first-child{border-top:0}
+#res a:hover,#res a.on{background:var(--pn2)}
+#res em{font-style:normal;font-size:13px;color:var(--mute);padding-top:2px}
+#res span small{display:block;color:var(--mute);font-size:13px}
+nav{display:flex;gap:2px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav a{flex:none;color:#D9DBD0;text-decoration:none;padding:12px 14px 13px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;border-color:var(--yel)}
+.note{background:var(--yel);color:#0E0F0D;padding:8px max(4vw,16px);font-size:14px}
+main{max-width:1280px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 64px}
+.view{display:none}.view.on{display:block}
+.lede{color:var(--mute);max-width:66ch;font-size:17px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--pn);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,24px)}
+.mapw{position:relative;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.mapw img{display:block;width:100%;height:auto}
+:root[data-theme=dark] .mapw img{filter:invert(.92) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mapw img{filter:invert(.92) hue-rotate(180deg)}}
+:root[data-theme=dark] .mapw{background:#141512}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mapw{background:#141512}}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer}
+.pin i{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);flex:none}
+.pin span{background:#0E0F0D;color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.pin.on i{outline:3px solid #0E0F0D;outline-offset:2px}
+.pin.l{flex-direction:row-reverse}
+@media(max-width:560px){.pin span{display:none}.pin.on span{display:inline}}
+.cap{font-size:13px;color:var(--mute);margin-top:8px}
+.tasks{display:grid;gap:10px}
+.task{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--pn);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.task:hover{border-color:var(--ink)}
+.task svg{width:44px;height:44px}
+.task b{display:block;font-weight:600}
+.task small{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--pn);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:3px;flex:none}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sel{display:block;margin-top:14px;padding:14px;border-radius:10px;background:var(--pn2)}
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
+.prin div{background:var(--pn);padding:18px 20px}
+.prin b{display:block;font-size:17px;margin-bottom:4px}
+.prin p{margin:0;color:var(--mute);font-size:15px}
+.dh{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:18px 0 8px}
+.sq{width:56px;height:56px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#0E0F0D}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Libre Franklin",Arial,sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--pn);stroke-width:4px;stroke-linejoin:round}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.v,th.v{text-align:right;white-space:nowrap}
+.std tr{cursor:pointer}
+.std tbody tr:hover{background:var(--pn2)}
+.std td.v b{font-variant-numeric:tabular-nums}
+.std td small{display:block;color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+.um th.d{text-align:center;padding:8px 4px;font-size:13px;min-width:44px}
+.um td{padding:6px 4px}
+.um td.c{text-align:center}
+.um td.n{min-width:200px}
+.um tr.g td{background:var(--pn2);font-weight:600;font-size:14px;color:var(--mute)}
+.cell{display:inline-grid;place-items:center;width:34px;height:30px;border-radius:5px;font-weight:800;font-size:13px;text-decoration:none;color:#0E0F0D}
+.cP{background:#5CC896}.cL{background:#F0C818}.cC{background:#F2A6CF}.cA{background:#BFD9EE}
+.um td.c span.x{color:var(--line)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0;color:var(--mute)}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key .cell{width:26px;height:22px;font-size:12px}
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.flt input,.flt select,.frm input,.frm select{height:44px;border:1px solid var(--line);border-radius:8px;background:var(--pn);padding:0 12px;font-size:16px}
+.flt input{flex:1 1 220px;max-width:360px}
+.route{list-style:none;margin:20px 0;padding:0;display:grid;gap:0}
+.route li{position:relative;display:grid;grid-template-columns:48px 1fr auto;gap:14px;padding:0 0 22px}
+.route li::before{content:"";position:absolute;left:23px;top:32px;bottom:-2px;width:3px;background:var(--line)}
+.route li:last-child::before{display:none}
+.route .dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--pn);border:3px solid var(--ink);position:relative;z-index:1}
+.route .who{font-size:14px;color:var(--mute)}
+.route .t{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.pjh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.big{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.ok{color:var(--green)}.bad{color:var(--pink)}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.frm label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.frm label.w{grid-column:1/-1}
+.frm input,.frm select{width:100%}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.chk li b.i{font-size:18px;line-height:1}
+.chk .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.banner{padding:16px 18px;border-radius:10px;margin-bottom:14px;font-weight:600;font-size:18px}
+.banner.ok{background:color-mix(in srgb,#5CC896 30%,var(--pn));color:var(--ink)}
+.banner.bad{background:color-mix(in srgb,#F07CBC 30%,var(--pn));color:var(--ink)}
+.pm td{text-align:center;font-size:14px}
+.pm td:first-child,.pm th:first-child{text-align:left}
+.pm th{text-align:center}
+.role{display:inline-block;padding:3px 8px;border-radius:4px;font-weight:600;font-size:13px;white-space:nowrap}
+.rD{background:#0E0F0D;color:#fff}.rR{background:var(--pn2)}.rA{border:1px solid var(--ink)}
+:root[data-theme=dark] .rD{background:#F5F4EF;color:#0E0F0D}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rD{background:#F5F4EF;color:#0E0F0D}}
+.toc h3{margin:28px 0 8px}
+.toc a{display:grid;grid-template-columns:4em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.toc a:hover b{text-decoration:underline}
+.toc a span{color:var(--mute);font-variant-numeric:tabular-nums}
+.toc a small{display:block;color:var(--mute);font-size:14px}
+.cols{columns:2 300px;column-gap:40px}
+.terms dt{font-weight:600;margin-top:16px;break-after:avoid}
+.terms dd{margin:2px 0 0;color:var(--ink);break-inside:avoid}
+.terms dt.hl{background:var(--yel);color:#0E0F0D;display:inline-block;padding:0 6px;border-radius:3px}
+.term{text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:help;color:inherit}
+.rl{white-space:nowrap;font-weight:600}
+#pop{position:fixed;z-index:60;max-width:340px;background:var(--hd);color:#F5F4EF;padding:12px 14px;border-radius:8px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none}
+#pop b{display:block;margin-bottom:2px}
+#pop a{color:var(--yel)}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--pn);z-index:50;box-shadow:-12px 0 40px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .25s ease;overflow-y:auto;display:flex;flex-direction:column}
+#dr.on{transform:none}
+@media(prefers-reduced-motion:reduce){#dr{transition:none}}
+#scrim{position:fixed;inset:0;background:rgba(14,15,13,.35);z-index:45;display:none}
+#scrim.on{display:block}
+.dtop{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--pn);z-index:1}
+.dtop .num{font-weight:800;font-size:15px}
+.btn{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--pn);cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.pin:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.dbody{padding:20px 22px 40px}
+.dbody h2{margin-bottom:12px}
+.lab{font-size:14px;font-weight:600;color:var(--mute);margin:22px 0 6px}
+.legal{border-left:3px solid var(--ink);padding:4px 0 4px 16px;font-family:Georgia,"Times New Roman",serif;font-size:16px}
+.legal p{margin:.4em 0}
+.why{background:var(--pn2);padding:12px 14px;border-radius:8px}
+.hist{list-style:none;padding:0;margin:0;font-size:14px}
+.hist li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.2em 1fr 4.6em;gap:8px;align-items:center;font-size:14px}
+.bar div{height:16px;border-radius:3px;background:var(--pn2)}
+.bar div i{display:block;height:100%;border-radius:3px}
+.bar span{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar.me{font-weight:800}
+.sec{margin-top:40px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.pc{display:grid;gap:4px;padding:16px;border-radius:10px;background:var(--pn);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pc:hover{border-color:var(--ink)}
+.pc small{color:var(--mute)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.frm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.route li{grid-template-columns:40px 1fr}.route .dot{width:40px;height:40px}.route li::before{left:19px}.route .t{grid-column:2;text-align:left}.pjh{grid-template-columns:minmax(0,1fr)}.pjh>div:last-child{text-align:left!important}#cfig{min-height:300px!important}}
+
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;vertical-align:2px}
+.td{background:#CDEEDD;color:#0E0F0D}.to{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.cQ{background:var(--pn2);border:1px dashed var(--mute);color:var(--ink)}
+.dc{display:inline-block;padding:2px 6px;border-radius:4px;font-size:12px;font-weight:800}
+.sel{text-decoration:none;color:var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
+.tgrid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.tcard{display:grid;gap:2px;padding:12px 14px 14px;border-radius:10px;background:var(--pn);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.tcard:hover{border-color:var(--ink)}
+.tcard svg{width:100%;height:120px;display:block;margin-bottom:6px}
+.tcard small{color:var(--mute);font-size:13px}
+.tcard.off{opacity:.3}
+.tbig svg{width:100%;height:200px;display:block;margin:10px 0}
+.model{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
+.mc{background:var(--pn);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;align-content:start;gap:4px}
+.mc .n{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.mc b{font-size:17px}.mc p{margin:0;font-size:15px}.mc small{color:var(--mute);font-size:13px}
+.rules{padding-left:1.2em;margin:10px 0 0}.rules li{margin:8px 0}
+.codebox{position:relative;margin-top:12px}
+.codebox pre{background:var(--pn2);padding:16px;border-radius:8px;font-size:13px;line-height:1.45;max-height:440px;overflow:auto;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.codebox .cp{position:absolute;top:8px;right:8px}
+.bar.pb{grid-template-columns:minmax(0,15em) 1fr 4.6em;color:var(--ink);text-decoration:none}
+.bar.pb b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.bar{color:var(--ink);text-decoration:none}
+ins{background:#CDEEDD;color:#0E0F0D;text-decoration:none}del{background:#F6CDE2;color:#0E0F0D}
+code{font-size:14px;background:var(--pn2);padding:1px 5px;border-radius:4px}
+.pjr{text-align:right}
+del+ins{margin-left:3px}
+@media(max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tcard svg{height:90px}.pjr{text-align:left}.bar.pb{grid-template-columns:minmax(0,9em) 1fr 4.2em}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <a class="brand" href="#map"><span class="mark"><i style="background:#F0C818"></i><i style="background:#D83090"></i><i style="background:#289868"></i><i style="background:#005090"></i></span><span><b>Cleveland Heights Zoning Code</b><small>Digital edition, concept structure</small></span></a>
+    <div class="sw"><input id="q" type="search" placeholder="Ask the code: “garage apartment”, “café on Coventry”, “fence height”" autocomplete="off" aria-label="Search the code"><div id="res" role="listbox"></div></div>
+  </div>
+  <nav id="nav"><a href="#map">Map</a><a href="#projects">I want to…</a><a href="#districts">Districts</a><a href="#types">Building types</a><a href="#uses">Uses</a><a href="#check">Site check</a><a href="#process">Who decides</a><a href="#contents">Full code</a><a href="#terms">Definitions</a><a href="#built">How it's built</a></nav>
+</header>
+<div class="note">Concept structure by ZoneCo for the Cleveland Heights rewrite. District names, standards and procedures are placeholders for discussion, not adopted law.</div>
+
+<main>
+<p id="loading" class="lede">Loading the code…</p>
+
+<section class="view" id="v-map">
+  <div class="grid2">
+    <div>
+      <div class="mapw" id="mapw"><img src="map.png" alt="Figure-ground map of Cleveland Heights: every building in black inside the dashed city limits" width="1429" height="1600"></div>
+      <p class="cap">Every building in the city, north up. Pins mark approximate places; district boundaries come with the zoning map. Buildings: Overture Maps Foundation. Boundary: U.S. Census Bureau.</p>
+    </div>
+    <div>
+      <h1>A zoning code you can click, not a book you have to read</h1>
+      <p class="lede">Start from what you want to do, or tap a place on the map. Every rule has its own address, a plain-English version beside the legal text, the reason it exists, and its history.</p>
+      <div id="pinsel"></div>
+      <h3 style="margin:22px 0 10px">What do you want to do?</h3>
+      <div class="tasks" id="tasks"></div>
+    </div>
+  </div>
+  <div class="prin">
+    <div><b>One rule, one place</b><p>Each standard is stored once and linked everywhere it applies. Tables and district pages are generated, so they cannot contradict each other.</p></div>
+    <div><b>Every number has a reason</b><p>Click any standard for its purpose, how it is measured, and how it compares across districts.</p></div>
+    <div><b>Words defined where you read them</b><p>Dotted words open their definition in place. No flipping to the back of the book.</p></div>
+    <div><b>Start from the project</b><p>Guided paths show which rules apply, who decides, and how long each step typically takes.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-projects">
+  <h1>I want to…</h1>
+  <p class="lede">Pick a project. You get the rules that apply, the review path and the typical time, step by step.</p>
+  <div class="two" id="plist" style="margin-top:20px"></div>
+</section>
+
+<section class="view" id="v-project"><div id="pj"></div></section>
+
+<section class="view" id="v-districts">
+  <h1>Districts</h1>
+  <p class="lede">Nine base districts. Pick one to see what can be built, drawn to scale on a typical lot. Click any standard to see why it exists.</p>
+  <div class="chips" id="dchips" style="margin-top:16px"></div>
+  <div id="dist"></div>
+</section>
+
+<section class="view" id="v-types">
+  <h1>Building types</h1>
+  <p class="lede">The code regulates the shape of buildings, not only what happens inside them. Every type here already stands somewhere in Cleveland Heights. Pick a district to see which it allows.</p>
+  <div class="chips" id="tchips" style="margin-top:16px"></div>
+  <div class="tgrid" id="tgrid"></div>
+  <h2 class="sec">Frontage types</h2>
+  <p class="lede">How the front of a building meets the street. <a class="rl" href="#sec-frontages">Section on frontages</a></p>
+  <div class="scroll"><table class="um" id="ftab"></table></div>
+</section>
+
+<section class="view" id="v-uses">
+  <h1>What can go where</h1>
+  <p class="lede">One table for every use and every district. Click a letter for the rule behind it.</p>
+  <div class="flt"><input id="uq" type="search" placeholder="Filter uses, e.g. restaurant" aria-label="Filter uses"><select id="ud" aria-label="Only uses allowed in"><option value="">All districts</option></select></div>
+  <div class="key"><span><b class="cell cP">P</b> Permitted</span><span><b class="cell cL">L</b> Permitted with standards</span><span><b class="cell cC">C</b> Conditional (hearing)</span><span><b class="cell cA">A</b> Accessory only</span><span><b class="cell cQ">?</b> To be decided</span><span>Blank: not allowed</span></div>
+  <div class="scroll"><table class="um" id="um"></table></div>
+</section>
+
+<section class="view" id="v-check">
+  <h1>Site check</h1>
+  <p class="lede">Enter your lot and building. The plan redraws and every standard is checked as you type. Not a permit; a quick read before you call the city.</p>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel"><div class="fig" id="cfig" style="min-height:420px"><svg id="csvg"></svg></div></div>
+    <div>
+      <div id="cban"></div>
+      <form class="frm" id="cf">
+        <label class="w">District<select id="c-d"></select></label>
+        <label>Lot width (ft)<input id="c-lw" type="number" inputmode="decimal"></label>
+        <label>Lot depth (ft)<input id="c-ld" type="number" inputmode="decimal"></label>
+        <label>Building width (ft)<input id="c-bw" type="number" inputmode="decimal"></label>
+        <label>Building depth (ft)<input id="c-bd" type="number" inputmode="decimal"></label>
+        <label>Front setback (ft)<input id="c-f" type="number" inputmode="decimal"></label>
+        <label>Left side setback (ft)<input id="c-sl" type="number" inputmode="decimal"></label>
+        <label>Height (ft)<input id="c-h" type="number" inputmode="decimal"></label>
+        <label>Stories<input id="c-st" type="number" inputmode="decimal" step="0.5"></label>
+        <label class="w" id="c-nbw">Neighbors' average front setback (ft)<input id="c-nb" type="number" inputmode="decimal"></label>
+      </form>
+      <div class="lab">Results</div>
+      <ul class="chk" id="clist"></ul>
+      <p style="margin-top:14px"><button class="btn" id="creset" type="button">Reset to a typical lot</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-process">
+  <h1>Who decides what</h1>
+  <p class="lede">Most projects never need a hearing. The table shows who decides each kind of application, who advises, and where an appeal goes. Click a row for the full procedure.</p>
+  <div class="scroll" style="margin-top:18px"><table class="pm" id="pm"></table></div>
+  <div class="key" style="margin-top:14px"><span><b class="role rD">Decides</b></span><span><b class="role rR">Advises</b></span><span><b class="role rA">Appeal</b></span></div>
+</section>
+
+<section class="view" id="v-contents">
+  <h1>The full code</h1>
+  <p class="lede">Every section in order. <span class="tag td">Sample text</span> sections have draft wording for discussion; <span class="tag to">Outline</span> sections show what will go there. Each has a permanent link.</p>
+  <div class="toc cols" id="toc"></div>
+</section>
+
+<section class="view" id="v-terms">
+  <h1>Definitions</h1>
+  <p class="lede">These are the same definitions that open when you tap a dotted word anywhere in the code.</p>
+  <dl class="terms cols" id="tlist"></dl>
+</section>
+
+<section class="view" id="v-built">
+  <h1>How this code is built</h1>
+  <p class="lede">The code is not a document. It is a set of linked records, and every page you see is generated from them. Change a number once and the district page, the use table, the site check and the project guides all change with it.</p>
+  <div class="grid2" style="margin-top:20px">
+    <div><h2>Drafting progress</h2><p class="lede" id="prog-sum"></p><div class="bars" id="prog" style="margin-top:14px"></div></div>
+    <div class="panel"><h3>Rules for drafters</h3><ol class="rules">
+      <li><b>Every section has two versions.</b> Plain English for residents, legal text for the record. Neither is published without the other.</li>
+      <li><b>Every number has a reason.</b> A standard without a stated purpose does not go in.</li>
+      <li><b>Write a rule once.</b> Anywhere else it applies, link to it. Tables are generated, never typed.</li>
+      <li><b>Define words once.</b> Use the defined word and the code links it for the reader.</li>
+      <li><b>Addresses never change.</b> Links point to a section's name, not its number, so renumbering breaks nothing.</li>
+    </ol></div>
+  </div>
+  <h2 class="sec">The building blocks</h2>
+  <p class="lede">Eleven kinds of records, and how each links to the others.</p>
+  <div class="model" id="model"></div>
+  <div class="grid2 sec">
+    <div><h2>One section, as stored</h2><p class="lede">This is the record behind <a class="rl" href="#sec-adu">the ADU section</a>. The page you read is built from it.</p><div class="codebox"><button class="btn cp" type="button" data-copy="rec">Copy</button><pre id="rec"></pre></div></div>
+    <div><h2>Open data</h2><p class="lede">The whole code is published as one data file, so the City's GIS, permit software, or anyone else can read it directly, with nothing to retype.</p><p id="dsize" style="color:var(--mute)"></p><p><button class="btn" type="button" id="cpall">Copy the whole code as data</button></p>
+    <h3 style="margin-top:22px">Versions</h3><ul class="hist" id="vers"></ul><p class="cap">Each adopted amendment becomes a version. Every section keeps its own history, with the prior text and a marked-up comparison.</p></div>
+  </div>
+</section>
+</main>
+
+<div id="scrim"></div>
+<aside id="dr" aria-label="Section" aria-hidden="true"><div class="dtop"><span class="num" id="dnum"></span><span style="display:flex;gap:8px"><button class="btn" id="dcopy" type="button">Copy link</button><button class="btn" id="dclose" type="button" aria-label="Close">Close</button></span></div><div class="dbody" id="dbody"></div></aside>
+<div id="pop" role="tooltip"></div>
+<script src="app.js"></script>
+</body>
+</html>
