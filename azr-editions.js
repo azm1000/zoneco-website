@@ -3,6 +3,67 @@
 window.AZR_EDITIONS = [
 /* NEW EDITIONS GO HERE */
 {
+ "date": "2026-12-16",
+ "linkedin": "The American Zoning Report | Wednesday, December 16, 2026\n\nData centers are now a zoning-code fight in mid-sized cities, not just a siting question.\n\n▪ Rockford, Illinois: City council voted 12–2 to adopt its first zoning rules for data centers, rejecting motions to delay for an outside environmental review.\n▪ Morristown, Tennessee: A proposed data center overlay with noise, cooling and reporting standards is expected to move to January so the Planning Commission can weigh in.\n▪ Downers Grove, Illinois: The village council scheduled a first reading of amendments that would allow accessory dwelling units in every residential district.\n▪ Bowling Green, Ohio: Council adopted the city's rewritten zoning code, prepared with ZoneCo, by a 7–0 vote on December 7.\n\nRead the full report: https://www.thezoneco.com/american-zoning-report.html\n\n#zoning #landuse #urbanplanning #datacenters #localgovernment",
+ "headline": "Rockford writes its first zoning rules for data centers",
+ "dek": "Cities from northern Illinois to East Tennessee are putting data centers into their zoning codes, while suburbs keep chipping away at single-family-only rules. And Bowling Green, Ohio, now has a new zoning code.",
+ "items": [
+  {
+   "section": "top",
+   "place": "Rockford, Illinois",
+   "title": "Council adopts data center zoning rules, 12–2",
+   "summary": "Rockford City Council voted 12–2 on December 14 to approve zoning ordinance amendments that regulate future data center development. Motions to postpone for 45 days for an outside environmental review, and to send the rules back to the Zoning Board of Appeals, both failed. City officials said the rules will not apply to property already under contract for an energy project, and that a potential data center in south Rockford is being evaluated under existing annexation agreements.",
+   "why": "Data centers are arriving faster than most codes can define them. Rockford shows how quickly the question moves from a single project to a citywide standard, and how hard it is to add requirements, such as decommissioning bonds, after the fact.",
+   "source": "Rockford News First",
+   "url": "https://www.rockfordnewsfirst.com/2026/12/15/rockford-city-council-approves-data-center-zoning-regulations-after-protest/"
+  },
+  {
+   "section": "zoneco",
+   "place": "Bowling Green, Ohio",
+   "title": "Bowling Green adopts its rewritten zoning code",
+   "summary": "Bowling Green City Council adopted Ordinance 9394, the city's zoning code rewrite, by a 7–0 vote as amended on December 7. The one amendment, approved 6–1, removed a required 10-foot planted buffer where downtown Central Business development abuts Pedestrian-Residential zoning. ZoneCo prepared the zoning and subdivision code rewrite.",
+   "why": "Adoption ends a multi-year rewrite and gives the city clearer rules for downtown and its neighborhoods. The buffer debate is a reminder that transitions between districts are where the hardest calls get made.",
+   "source": "NewsBreak",
+   "url": "https://www.newsbreak.com/newsforce-24-7-411463152/5057407254893-bowling-green-council-adopts-zoning-rewrite-backs-project-kion-incentives"
+  },
+  {
+   "section": "progress",
+   "place": "Morristown, Tennessee",
+   "title": "Data center overlay likely headed to January",
+   "summary": "Morristown's Board of Zoning Appeals approved a small containerized AI data center on Enka Highway on December 8. The council's proposed text amendment would add a data center overlay, allow smaller facilities in business and light industrial zones, and set noise limits, cooling restrictions, utility-capacity documentation, annual reporting, inspections and efficiency targets. Officials said it is likely to be deferred to January 5 so the Planning Commission can review it.",
+   "why": "It is one of the more detailed small-city frameworks for data centers so far, and a useful model for operating standards beyond simple use permissions.",
+   "source": "WVLT",
+   "url": "https://www.wvlt.tv/2026/12/15/morristown-approves-new-data-center-will-discuss-ordinance-updating-zoning-regulations/"
+  },
+  {
+   "section": "progress",
+   "place": "Downers Grove, Illinois",
+   "title": "ADUs in every residential district up for first reading",
+   "summary": "The Downers Grove Village Council scheduled a December 15 first reading of an ordinance that would permit accessory dwelling units in every residential zoning district and expand where duplexes and townhomes are allowed. A final vote would follow at a later meeting.",
+   "why": "Chicago's suburbs have been slow to allow ADUs. A by-right approach across all residential districts would be one of the broader moves in the region.",
+   "source": "WiseVoter",
+   "url": "https://wisevoter.com/world/us/il/downers-grove/2026/12/14/downers-grove-council-adu-zoning-amendment"
+  }
+ ],
+ "calendar": [
+  {
+   "date": "Dec 16",
+   "place": "Crandall, TX",
+   "what": "Public comment closes on the draft unified development code"
+  },
+  {
+   "date": "Dec 17",
+   "place": "Oxnard, CA",
+   "what": "Planning Commission hearing on ADU and junior ADU ordinance update"
+  },
+  {
+   "date": "Jan 5",
+   "place": "Morristown, TN",
+   "what": "City council expected to take up data center text amendment"
+  }
+ ]
+},
+{
  "date": "2026-12-07",
  "linkedin": "The American Zoning Report | Monday, December 7, 2026\n\nStatewide zoning reform hit two walls this week.\n\n▪ Michigan: A bipartisan zoning package with smaller lots, ADUs and faster permits died without a House vote after local-government opposition, though mobile home reforms moved forward.\n▪ Massachusetts: Question 7, a statewide 5,000-square-foot minimum lot size for single-family homes, lost by about 0.6 points; backers now turn to the legislature.\n▪ Sioux City, Iowa: The council takes up rules allowing stand-alone data centers, over objections from Winnebago Tribe leaders about water and land.\n▪ Fort Worth, Texas: The Zoning Commission backed form-based code changes for Camp Bowie Boulevard that narrow some future uses.\n▪ Bethlehem, New York: Town planners found no significant environmental impact from the proposed zoning update.\n\nRead the full report: https://www.thezoneco.com/american-zoning-report.html\n\n#zoning #landuse #urbanplanning #housing #localgovernment",
  "headline": "Statewide zoning reform stalls in Michigan and Massachusetts",
